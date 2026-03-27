@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./taskflow.db"
+}
+
+model Board {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tasks     Task[]
+}
+
+model Task {
+  id          String      @id @default(cuid())
+  title       String
+  description String      @default("")
+  status      String      @default("todo") // todo | in_progress | done
+  priority    String      @default("medium") // low | medium | high | urgent
+  order       Int         @default(0)
+  dueDate     DateTime?
+  boardId     String
+  board       Board       @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  labels      TaskLabel[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([boardId])
+  @@index([status])
+}
+
+model Label {
+  id    String      @id @default(cuid())
+  name  String
+  color String
+  tasks TaskLabel[]
+
+  @@unique([name])
+}
+
+model TaskLabel {
+  taskId  String
+  labelId String
+  task    Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  label   Label  @relation(fields: [labelId], references: [id], onDelete: Cascade)
+
+  @@id([taskId, labelId])
+}
