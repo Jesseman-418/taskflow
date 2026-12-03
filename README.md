@@ -136,3 +136,27 @@ Board 1──* Task *──* Label
 ## License
 
 MIT
+
+## Persistent demo
+
+Copy `.env.example` to `.env` before running Prisma commands locally. The
+default URL opens the same SQLite file used by earlier versions. To run the
+app with a persistent volume:
+
+```sh
+docker build -t taskflow .
+docker run --rm -p 127.0.0.1:3000:3000 -v taskflow-data:/data taskflow
+```
+
+Open http://localhost:3000, create a board, add a task and move it to another
+column. This is a shared board demo with no sign-in. Use an isolated instance
+with sample data when demonstrating it.
+
+## Vercel and PostgreSQL
+
+For a fresh Supabase database schema, apply `prisma/postgres/schema.sql` with
+your migration role. Use a dedicated schema and restrict its application
+role to the TaskFlow tables. Set the server-only `DATABASE_URL` to the
+transaction pooler URI with `pgbouncer=true` and the dedicated schema name.
+The production build generates a PostgreSQL Prisma client when it detects
+a PostgreSQL URL. Local development and the container use SQLite.

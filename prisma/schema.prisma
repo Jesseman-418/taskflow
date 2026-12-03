@@ -4,7 +4,7 @@ generator client {
 
 datasource db {
   provider = "sqlite"
-  url      = "file:./taskflow.db"
+  url      = env("DATABASE_URL")
 }
 
 model Board {

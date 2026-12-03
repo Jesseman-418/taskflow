@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
-import { prisma } from "@/lib/prisma";
 import { getBoards, createBoard } from "@/lib/actions";
-import Link from "next/link";
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const boards = await getBoards();
