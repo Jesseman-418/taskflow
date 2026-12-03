@@ -73,18 +73,19 @@ export function CreateTaskModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-stone-950/40 backdrop-blur-sm"
         onClick={onClose}
       />
 
       {/* Modal */}
-      <div className="relative bg-board-surface border border-board-border rounded-2xl shadow-2xl w-full max-w-lg animate-fade-in">
+      <div role="dialog" aria-modal="true" aria-label="Create New Task" onKeyDown={(event) => { if (event.key === "Escape") onClose(); }} className="relative bg-board-surface border border-board-border rounded-2xl shadow-2xl w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto animate-fade-in">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-board-border">
-          <h2 className="text-lg font-semibold text-white">Create New Task</h2>
+          <h2 className="text-lg font-semibold text-stone-900">Create New Task</h2>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-gray-300 transition-colors"
+            aria-label="Close create task"
+            className="text-gray-500 hover:text-stone-700 transition-colors"
           >
             <svg
               className="w-5 h-5"
@@ -106,7 +107,7 @@ export function CreateTaskModal({
         <form onSubmit={handleSubmit} className="p-6 space-y-5">
           {/* Title */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">
+            <label className="block text-sm font-medium text-stone-700 mb-1.5">
               Title <span className="text-red-400">*</span>
             </label>
             <input
@@ -115,6 +116,7 @@ export function CreateTaskModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="What needs to be done?"
+              aria-label="Task title"
               className="input-field"
               required
             />
@@ -122,7 +124,7 @@ export function CreateTaskModal({
 
           {/* Description */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">
+            <label className="block text-sm font-medium text-stone-700 mb-1.5">
               Description
             </label>
             <textarea
@@ -135,7 +137,7 @@ export function CreateTaskModal({
 
           {/* Priority */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">
+            <label className="block text-sm font-medium text-stone-700 mb-1.5">
               Priority
             </label>
             <div className="flex gap-2">
@@ -152,7 +154,7 @@ export function CreateTaskModal({
                   className={`flex-1 px-3 py-2 rounded-lg text-xs font-medium transition-all border ${
                     priority === key
                       ? `${config.bgColor} ${config.color} border-current`
-                      : "bg-board-card text-gray-400 border-board-border hover:bg-board-hover"
+                      : "bg-board-card text-stone-600 border-board-border hover:bg-board-hover"
                   }`}
                 >
                   {config.label}
@@ -163,7 +165,7 @@ export function CreateTaskModal({
 
           {/* Due Date */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">
+            <label className="block text-sm font-medium text-stone-700 mb-1.5">
               Due Date
             </label>
             <input
@@ -177,7 +179,7 @@ export function CreateTaskModal({
           {/* Labels */}
           {labels.length > 0 && (
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1.5">
+              <label className="block text-sm font-medium text-stone-700 mb-1.5">
                 Labels
               </label>
               <div className="flex flex-wrap gap-2">

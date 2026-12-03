@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback } from "react";
-import type { TaskWithLabels, TaskStatus } from "@/types";
+import type { TaskWithLabels } from "@/types";
 import { PRIORITY_CONFIG } from "@/types";
 
 interface TaskCardProps {
@@ -30,8 +30,8 @@ export function TaskCard({ task, onClick }: TaskCardProps) {
       e.dataTransfer.effectAllowed = "move";
 
       // Slight delay to allow the drag image to render
+      const el = e.currentTarget;
       requestAnimationFrame(() => {
-        const el = e.currentTarget;
         el.classList.add("dragging");
       });
     },
@@ -52,7 +52,15 @@ export function TaskCard({ task, onClick }: TaskCardProps) {
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
       onClick={onClick}
-      className="card cursor-pointer hover:border-gray-500 hover:shadow-lg group"
+      role="button"
+      tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onClick();
+        }
+      }}
+      className="task-card"
     >
       {/* Labels */}
       {task.labels.length > 0 && (
@@ -73,21 +81,21 @@ export function TaskCard({ task, onClick }: TaskCardProps) {
       )}
 
       {/* Title */}
-      <h3 className="text-sm font-medium text-gray-100 mb-1.5 leading-snug">
+      <h3 className="task-title">
         {task.title}
       </h3>
 
       {/* Description preview */}
       {task.description && (
-        <p className="text-xs text-gray-400 mb-3 line-clamp-2 leading-relaxed">
+        <p className="task-description line-clamp-2">
           {task.description}
         </p>
       )}
 
       {/* Footer: Priority + Due Date */}
-      <div className="flex items-center justify-between">
+      <div className="task-footer">
         <span
-          className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded ${priorityConfig.bgColor} ${priorityConfig.color}`}
+          className="priority-badge" data-priority={task.priority}
         >
           {priorityConfig.label}
         </span>

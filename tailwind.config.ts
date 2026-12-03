@@ -11,11 +11,11 @@ const config: Config = {
     extend: {
       colors: {
         board: {
-          bg: "#0f172a",
-          surface: "#1e293b",
-          card: "#334155",
-          border: "#475569",
-          hover: "#3b4f6b",
+          bg: "#f9f8f4",
+          surface: "#ffffff",
+          card: "#f1f1e9",
+          border: "#e4e3da",
+          hover: "#e8eade",
         },
         priority: {
           low: "#22c55e",

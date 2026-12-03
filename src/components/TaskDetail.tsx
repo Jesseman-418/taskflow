@@ -108,15 +108,15 @@ export function TaskDetail({ task, labels, onClose }: TaskDetailProps) {
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-stone-950/35 backdrop-blur-sm"
         onClick={onClose}
       />
 
       {/* Side panel */}
-      <div className="relative w-full max-w-lg bg-board-surface border-l border-board-border shadow-2xl animate-slide-in overflow-y-auto">
+      <div role="dialog" aria-modal="true" aria-label="Task Details" onKeyDown={(event) => { if (event.key === "Escape") onClose(); }} className="relative w-full max-w-lg bg-board-surface border-l border-board-border shadow-2xl animate-slide-in overflow-y-auto">
         {/* Header */}
         <div className="sticky top-0 bg-board-surface border-b border-board-border px-6 py-4 flex items-center justify-between z-10">
-          <h2 className="text-lg font-semibold text-white">Task Details</h2>
+          <h2 className="text-lg font-semibold text-stone-900">Task Details</h2>
           <div className="flex items-center gap-2">
             {hasChanges && (
               <button
@@ -129,7 +129,9 @@ export function TaskDetail({ task, labels, onClose }: TaskDetailProps) {
             )}
             <button
               onClick={onClose}
-              className="text-gray-500 hover:text-gray-300 transition-colors p-1"
+              aria-label="Close task details"
+              autoFocus
+              className="text-gray-500 hover:text-stone-700 transition-colors p-1"
             >
               <svg
                 className="w-5 h-5"
@@ -190,7 +192,7 @@ export function TaskDetail({ task, labels, onClose }: TaskDetailProps) {
                   className={`flex-1 px-3 py-2 rounded-lg text-xs font-medium transition-all border ${
                     status === col.id
                       ? `${col.bgColor} ${col.color} border-current`
-                      : "bg-board-card text-gray-400 border-board-border hover:bg-board-hover"
+                      : "bg-board-card text-stone-600 border-board-border hover:bg-board-hover"
                   }`}
                 >
                   {col.title}
@@ -218,7 +220,7 @@ export function TaskDetail({ task, labels, onClose }: TaskDetailProps) {
                   className={`flex-1 px-3 py-2 rounded-lg text-xs font-medium transition-all border ${
                     priority === key
                       ? `${config.bgColor} ${config.color} border-current`
-                      : "bg-board-card text-gray-400 border-board-border hover:bg-board-hover"
+                      : "bg-board-card text-stone-600 border-board-border hover:bg-board-hover"
                   }`}
                 >
                   {config.label}
@@ -294,7 +296,7 @@ export function TaskDetail({ task, labels, onClose }: TaskDetailProps) {
           <div className="border-t border-board-border pt-4">
             {showDeleteConfirm ? (
               <div className="flex items-center gap-3">
-                <span className="text-sm text-gray-400">Are you sure?</span>
+                <span className="text-sm text-stone-600">Are you sure?</span>
                 <button
                   onClick={handleDelete}
                   disabled={isPending}

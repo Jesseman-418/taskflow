@@ -33,9 +33,9 @@ export function SearchFilter({
   ];
 
   return (
-    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 px-4 sm:px-6 py-3 bg-board-surface/50 border-b border-board-border">
+    <div className="board-toolbar">
       {/* Search */}
-      <div className="relative flex-1 max-w-md w-full">
+      <div className="relative w-full sm:w-64">
         <svg
           className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
           fill="none"
@@ -53,11 +53,13 @@ export function SearchFilter({
           type="text"
           value={search}
           onChange={(e) => handleSearchChange(e.target.value)}
-          placeholder="Search tasks..."
+          placeholder="Search tasks…"
+          aria-label="Search tasks"
           className="input-field pl-10 text-sm"
         />
         {search && (
           <button
+            aria-label="Clear search"
             onClick={() => handleSearchChange("")}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300"
           >
@@ -79,18 +81,13 @@ export function SearchFilter({
       </div>
 
       {/* Priority filters */}
-      <div className="flex items-center gap-1.5">
+      <div className="priority-filters">
         {priorities.map((p) => (
           <button
             key={p ?? "all"}
             onClick={() => onPriorityFilter(p)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-              activePriority === p
-                ? p === null
-                  ? "bg-blue-600 text-white"
-                  : `${PRIORITY_CONFIG[p].bgColor} ${PRIORITY_CONFIG[p].color}`
-                : "bg-board-card text-gray-400 hover:text-gray-200 hover:bg-board-hover"
-            }`}
+            className="filter-button"
+            aria-pressed={activePriority === p}
           >
             {p === null ? "All" : PRIORITY_CONFIG[p].label}
           </button>
@@ -98,7 +95,7 @@ export function SearchFilter({
       </div>
 
       {/* Task count */}
-      <span className="text-xs text-gray-500 hidden sm:inline">
+      <span className="result-count">
         {taskCount} {taskCount === 1 ? "task" : "tasks"}
       </span>
     </div>

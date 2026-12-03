@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getBoard, getBoards, getLabels } from "@/lib/actions";
 import { Header } from "@/components/Header";
 import { Board } from "@/components/Board";
-import type { BoardWithTasks, TaskWithLabels, Label } from "@/types";
+import type { BoardWithTasks } from "@/types";
 
 interface BoardPageProps {
   params: { id: string };
@@ -22,14 +22,14 @@ export default async function BoardPage({ params }: BoardPageProps) {
   const board = boardData as unknown as BoardWithTasks;
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="workspace">
       <Header
+        key={board.id}
         currentBoard={board}
         boards={boards}
-        labels={labels}
       />
-      <main className="flex-1 overflow-hidden">
-        <Board board={board} labels={labels} />
+      <main className="workspace-main">
+        <Board key={board.id} board={board} labels={labels} />
       </main>
     </div>
   );

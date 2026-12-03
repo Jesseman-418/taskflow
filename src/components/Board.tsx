@@ -51,6 +51,14 @@ export function Board({ board, labels }: BoardProps) {
 
   return (
     <>
+      <div className="workspace-topbar"><span>Workspace</span><span aria-hidden="true">/</span><strong>{board.name}</strong></div>
+      <header className="board-hero">
+        <div>
+          <h1>{board.name}</h1>
+          <p>{board.tasks.length} {board.tasks.length === 1 ? "task" : "tasks"} <span aria-hidden="true">·</span> {board.tasks.filter((task) => task.status === "done").length} completed</p>
+        </div>
+        <button className="btn-primary new-task" onClick={() => setCreateModalStatus("todo")}><span aria-hidden="true">+</span> New task</button>
+      </header>
       <SearchFilter
         onSearchChange={setSearch}
         onPriorityFilter={setPriorityFilter}
@@ -58,14 +66,13 @@ export function Board({ board, labels }: BoardProps) {
         taskCount={filteredTasks.length}
       />
 
-      <div className="flex-1 overflow-x-auto p-4 sm:p-6">
-        <div className="flex gap-4 sm:gap-6 min-h-[calc(100vh-180px)]">
+      <div className="board-scroll">
+        <div className="board-columns">
           {COLUMNS.map((column) => (
             <Column
               key={column.id}
               config={column}
               tasks={getColumnTasks(column.id)}
-              boardId={board.id}
               onTaskClick={setSelectedTask}
               onAddTask={() => setCreateModalStatus(column.id)}
             />
