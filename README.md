@@ -1,5 +1,7 @@
 # TaskFlow
 
+[Live Kanban demo](https://taskflow-omega-green.vercel.app/) · [Task API](https://taskflow-omega-green.vercel.app/api/tasks?boardId=demo)
+
 A full-stack Kanban task management application built with Next.js 14, TypeScript, Prisma, and Tailwind CSS.
 
 ![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
@@ -16,15 +18,9 @@ A full-stack Kanban task management application built with Next.js 14, TypeScrip
 - **Search & Filter** — Filter tasks by priority level and search by title or description
 - **Multiple Boards** — Create, rename, switch between, and delete boards
 - **Server Actions** — All mutations use Next.js server actions for type-safe, server-side data handling
-- **Prisma + SQLite** — Zero-config database with full schema migrations and seed data
+- **Prisma + SQLite** — Local database schema and optional demo seed data
 - **Responsive Design** — Works on desktop, tablet, and mobile
 - **Dark Theme** — Clean, modern dark UI built with Tailwind CSS
-
-## Screenshots
-
-<!-- Add screenshots here -->
-<!-- ![Board View](screenshots/board.png) -->
-<!-- ![Task Detail](screenshots/detail.png) -->
 
 ## Tech Stack
 
@@ -33,7 +29,7 @@ A full-stack Kanban task management application built with Next.js 14, TypeScrip
 | Framework | Next.js 14 (App Router)        |
 | Language  | TypeScript (strict mode)       |
 | Styling   | Tailwind CSS                   |
-| Database  | SQLite via Prisma ORM          |
+| Database  | PostgreSQL (hosted), SQLite (local)|
 | Mutations | Next.js Server Actions         |
 | DnD       | Native HTML5 Drag and Drop API |
 
